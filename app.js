@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
 const nav=$("nav"),menu=$("#menu");menu.onclick=()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.textContent=o?"Close":"Menu"};
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&nav.classList.contains("open")){menu.click();menu.focus()}});
-const hv=$(".hero video"),pb=$("#pause");if(hv){const say=()=>pb.textContent=hv.paused?"Play video":"Pause video";hv.onplay=hv.onpause=say;pb.onclick=()=>hv.paused?hv.play():hv.pause();if(matchMedia("(prefers-reduced-motion:reduce)").matches){hv.autoplay=false;hv.pause()}else hv.play().catch(say);say()}
+const hv=$(".hero video"),pb=$("#pause");if(hv){const say=()=>{pb.setAttribute("aria-label",hv.paused?"Play video":"Pause video");pb.classList.toggle("off",hv.paused)};hv.onplay=hv.onpause=say;pb.onclick=()=>hv.paused?hv.play():hv.pause();if(matchMedia("(prefers-reduced-motion:reduce)").matches){hv.autoplay=false;hv.pause()}else hv.play().catch(say);say()}
 all(".ba").forEach(b=>{const r=$("input",b);r.oninput=()=>b.style.setProperty("--x",r.value+"%")});
 // fill every row of a photo wall edge to edge
 const fit=w=>{const W=Math.floor(w.getBoundingClientRect().width),g=8,T=innerWidth<820?150:290,b=all("button:not([hidden])",w),r=b.map(x=>parseFloat(x.style.getPropertyValue("--r")));if(!W||!b.length)return;w.classList.add("fit");let rows=[],cur=[],sum=0;r.forEach((v,i)=>{cur.push(i);sum+=v;if((W-g*(cur.length-1))/sum<=T){rows.push(cur);cur=[];sum=0}});
